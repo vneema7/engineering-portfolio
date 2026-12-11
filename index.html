@@ -109,6 +109,57 @@ h2 { font-size: clamp(2.05rem, 5vw, 3.2rem); font-weight: 400; line-height: 1; l
   .top { gap: .45rem; }
   nav a { font-size: .87rem; }
 }
+
+body { --paper: #f8f7fa; }
+.site-header { background: #171322; border-color: #ffffff26; color: #faf7ff; }
+.top { min-height: 4.05rem; }
+.wordmark { font-weight: 400; font-size: 1.25rem; }
+.site-header a:hover { color: #ffe26e; }
+.hero { position: relative; isolation: isolate; overflow: hidden; border: 0; background: #171322; color: #faf7ff; display: block; margin: 0; padding: 0; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 86% 6%, #573690 0, transparent 54%), radial-gradient(ellipse at 68% 110%, #3b284e 0, transparent 60%); }
+.hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .78fr); align-items: center; gap: 2rem; min-height: 27rem; padding-block: 2.7rem 3.6rem; }
+.hero-intro { min-width: 0; }
+.hero .eyebrow { color: #ffe26e; text-transform: none; font: italic 1.28rem/1.4 "Times New Roman", Times, serif; letter-spacing: normal; }
+.hero h1 { font-size: clamp(3.1rem, 7.9vw, 6.35rem); letter-spacing: -.061em; line-height: .95; }
+.hero .dot { color: #ffe26e; }
+.hero-copy { color: #e8def5; max-width: 30ch; font-size: clamp(1.14rem, 2.4vw, 1.48rem); margin-top: .9rem; }
+.hero-contacts { display: flex; gap: .55rem 1.1rem; flex-wrap: wrap; align-items: center; margin-top: 1.55rem; }
+.hero-contacts a:not(.hero-link) { font-size: 1.02rem; color: #eee4fa; }
+.hero-contacts a:not(.hero-link):hover { color: #ffe26e; }
+.hero-link { color: #171322; text-decoration: none; border-color: #ffe26e; }
+.hero-link:hover { background: #fff0a5; color: #171322; }
+.hero a:focus-visible, .site-header a:focus-visible { outline-color: #ffe26e; }
+.die-art { position: relative; isolation: isolate; display: grid; padding: 8%; place-items: center; width: min(100%, 24.5rem); aspect-ratio: 1; justify-self: center; }
+.die-art::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: 50%; background: radial-gradient(ellipse at 52% 51%, #c391fa50, transparent 65%); }
+.die-art::after { content: ""; position: absolute; inset: 3%; border: 1px solid #c9a5f84a; border-radius: 50%; }
+.die-grid { display: grid; grid-template-columns: repeat(9, 1fr); aspect-ratio: 1; width: 86%; gap: 3px; transform: rotate(-26deg); border-radius: 50%; overflow: hidden; border: 1px solid #eacaff70; background: #272033; padding: .18rem; }
+.die-grid span { background: var(--die, #5a4174); border: 1px solid #e0bafa45; border-radius: 1px; }
+.die-grid .live { background: #ffe26e; border-color: #fff0a5; box-shadow: 0 0 .6rem #ffe26eb0; animation: die-signal 3.6s ease-in-out infinite alternate; animation-delay: var(--offset); }
+.die-grid .trace-cell { background: #9671c4; }
+@keyframes die-signal { 0%, 18% { filter: brightness(.72); } 67%, 100% { filter: brightness(1.12); } }
+.experience { padding-block: clamp(2.25rem, 5vw, 3.3rem); }
+.role { border-radius: .5rem; border-color: #dbd3e2; }
+.role .logo { border-radius: .28rem; }
+.projects { border-color: #ccc0d6; padding-block: clamp(2.15rem, 5vw, 3.2rem) 3.4rem; }
+h2 { font-size: clamp(2.3rem, 5vw, 3.55rem); }
+.category-tabs { gap: .42rem; margin-block: .15rem 1rem; }
+.category-tabs button { border-radius: 2rem; padding-inline: .85rem; }
+.project-panel { gap: 1rem; }
+.project, .project-list { border-radius: .6rem; overflow: hidden; }
+.project-list a { grid-template-columns: auto minmax(0, 1fr) auto; min-height: 4.15rem; gap: .6rem; }
+.preview-tile { display: block; width: 3.55rem; aspect-ratio: 3 / 2; object-fit: contain; background: #211833; border-radius: .3rem; }
+.project-copy { padding: 1rem 1.13rem 1.15rem; }
+.project-copy h3 { font-size: clamp(1.75rem, 4vw, 2.6rem); }
+.footer { border-color: #ccc0d6; }
+@media (max-width: 42rem) {
+  .hero-inner { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: .5rem; padding-block: 2.5rem 1.45rem; }
+  .die-art { width: min(68%, 14rem); }
+  .hero h1 { font-size: clamp(3.1rem, 11vw, 4.8rem); }
+  .hero-contacts { margin-top: 1rem; }
+  .project-list a { min-height: 2.85rem; grid-template-columns: minmax(0, 1fr) auto; }
+  .preview-tile { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .die-grid .live { animation: none; } }
 </style>
 </head>
 <body id="top">
@@ -116,11 +167,19 @@ h2 { font-size: clamp(2.05rem, 5vw, 3.2rem); font-weight: 400; line-height: 1; l
 <header class="site-header">
   <div class="wrap top"><a class="wordmark" href="#top">Vedant Neema</a><nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav></div>
 </header>
-<main class="wrap" id="main">
-  <div class="hero">
-    <div><p class="eyebrow">Digital ASIC Design &amp; Verification</p><h1>Vedant Neema<span class="dot" aria-hidden="true">.</span></h1><p class="hero-copy">Nanotechnology Engineering · University of Waterloo</p></div>
-    <a class="hero-link" href="#projects">View projects</a>
-  </div>
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap hero-inner">
+      <div class="hero-intro">
+        <p class="eyebrow">Hey, I’m</p>
+        <h1 id="name">Vedant Neema<span class="dot" aria-hidden="true">.</span></h1>
+        <p class="hero-copy">I study Nanotechnology Engineering at Waterloo and design digital hardware with UW ASIC.</p>
+        <div class="hero-contacts"><a class="hero-link" href="#projects">Explore my projects</a><a href="https://github.com/vneema7">GitHub</a><a href="https://www.linkedin.com/in/vedant-neema/">LinkedIn</a><a href="mailto:vneema@uwaterloo.ca">Email</a></div>
+      </div>
+      <div class="die-art" aria-hidden="true"><div class="die-grid"><span class="trace-cell"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span style="--die:#523972"></span><span class="trace-cell"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span style="--die:#523972"></span><span style="--die:#523972"></span><span class="trace-cell"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span class="trace-cell"></span><span style="--die:#523972"></span><span style="--die:#78579b"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span class="trace-cell"></span><span style="--die:#78579b"></span><span class="live" style="--offset:-1.02s"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span style="--die:#523972"></span><span style="--die:#78579b"></span><span style="--die:#78579b"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span class="live" style="--offset:-1.02s"></span><span class="live" style="--offset:-1.1900000000000002s"></span><span class="live" style="--offset:-0s"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span class="trace-cell"></span><span class="trace-cell"></span><span class="trace-cell"></span><span class="live" style="--offset:-1.1900000000000002s"></span><span class="live" style="--offset:-0s"></span><span class="live" style="--offset:-0.17s"></span><span class="trace-cell"></span><span class="trace-cell"></span><span class="trace-cell"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span style="--die:#523972"></span><span class="live" style="--offset:-0.17s"></span><span class="live" style="--offset:-0.34s"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span style="--die:#523972"></span><span style="--die:#523972"></span><span style="--die:#78579b"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span class="trace-cell"></span><span style="--die:#523972"></span><span class="trace-cell"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span style="--die:#523972"></span><span style="--die:#78579b"></span><span class="trace-cell"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span class="trace-cell"></span><span style="--die:#78579b"></span><span style="--die:#78579b"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span style="--die:#3f3055"></span><span class="trace-cell"></span><span style="--die:#78579b"></span><span style="--die:#483361"></span><span style="--die:#694986"></span><span class="trace-cell"></span></div></div>
+    </div>
+  </section>
+  <div class="wrap">
   <section class="experience" id="experience" aria-labelledby="experience-title">
     <div class="section-head"><h2 id="experience-title">Experience</h2><a href="https://www.linkedin.com/in/vedant-neema/">LinkedIn profile</a></div>
     <div class="roles">
@@ -237,6 +296,7 @@ h2 { font-size: clamp(2.05rem, 5vw, 3.2rem); font-weight: 400; line-height: 1; l
       </div>
     </div>
   </section>
+  </div>
 </main>
 <footer class="footer" id="contact">
   <div class="wrap"><p>Vedant Neema · Waterloo, Ontario</p><div class="contact"><a href="mailto:vneema@uwaterloo.ca">Email</a><a href="https://www.linkedin.com/in/vedant-neema/">LinkedIn</a><a href="https://github.com/vneema7">GitHub</a></div></div>
@@ -504,6 +564,24 @@ for (const img of document.querySelectorAll(".logo img")) {
   img.addEventListener("error", () => { img.hidden = true; });
   if (img.complete && img.naturalWidth === 0) img.hidden = true;
 }
+function renderProjectThumbnails() {
+  for (const panel of panels) {
+    for (const link of panel.querySelectorAll(".project-list a")) {
+      const visual = document.getElementById(link.hash.slice(1)).querySelector(".art > *");
+      const thumbnail = document.createElement("img");
+      thumbnail.className = "preview-tile";
+      thumbnail.alt = "";
+      if (visual instanceof HTMLCanvasElement) {
+        draw(visual, .72);
+        thumbnail.src = visual.toDataURL();
+      } else {
+        thumbnail.src = visual.src;
+      }
+      link.prepend(thumbnail);
+    }
+  }
+}
+renderProjectThumbnails();
 tablist.hidden = false;
 projects.classList.add("enhanced");
 if (!restoreFromHash()) selectCategory(0);
