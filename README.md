@@ -1,6 +1,6 @@
 # Vedant Neema | Engineering portfolio
 
-A responsive static portfolio built with semantic HTML and CSS. Everything required to render the page is in `index.html`, including the macropad PCB render from [its project repository](https://github.com/vneema7/3x3-macropad).
+A dark, responsive portfolio focused on digital ASIC design and verification. The page includes interactive SRAM request-mux and Ethernet block-format demos. The complete site uses plain HTML, CSS, and JavaScript in `index.html`.
 
 ## Preview and edit
 
