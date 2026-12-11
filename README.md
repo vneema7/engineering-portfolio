@@ -1,6 +1,6 @@
 # Vedant Neema | Engineering portfolio
 
-A dark, responsive portfolio focused on digital ASIC design and verification. The page includes interactive SRAM request-mux and Ethernet block-format demos. The complete site uses plain HTML, CSS, and JavaScript in `index.html`.
+A responsive, résumé-style portfolio for digital ASIC design and verification. It presents experience first, followed by ASIC and RTL projects, other projects grouped by discipline, and education. The site is a single HTML file with no build dependencies.
 
 ## Preview and edit
 
