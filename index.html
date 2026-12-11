@@ -3,199 +3,442 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Vedant Neema’s engineering résumé and portfolio. University of Waterloo, digital ASIC design, SystemVerilog RTL, and verification.">
-<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#080b12">
+<meta name="description" content="Vedant Neema’s digital ASIC portfolio. Explore the TinyTracer SRAM controller, 10G Ethernet PCS encoder, SPI/PWM RTL, and verification work.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vedant Neema | Engineering Portfolio">
-<meta property="og:description" content="Experience and projects in digital ASIC design, RTL, and verification.">
-<title>Vedant Neema | Engineering Portfolio</title>
+<meta property="og:title" content="Vedant Neema | Digital ASIC Design">
+<meta property="og:description" content="Digital ASIC design, SystemVerilog RTL, and verification.">
+<title>Vedant Neema | Digital ASIC Design</title>
 <style>
 :root {
-  color-scheme: light;
-  --page: #eeece7;
-  --paper: #fffefb;
-  --ink: #1b2430;
-  --muted: #485465;
-  --rule: #c6c6bc;
-  --link: #213e69;
-}
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --page: #111519; --paper: #181e24; --ink: #f1ede6; --muted: #c6cbd1; --rule: #505963; --link: #b7d1f3; }
+  color-scheme: dark;
+  --bg: #080b12;
+  --ink: #f2f5ff;
+  --muted: #aab5cd;
+  --subtle: #91a2bf;
+  --cyan: #75f3db;
+  --violet: #b9a8ff;
+  --line: #29354d;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 1.09rem/1.52 "Times New Roman", Times, "Liberation Serif", serif; }
-a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .18em; }
-a:hover { text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
-.skip { position: fixed; top: .75rem; left: .75rem; padding: .35rem .7rem; background: var(--paper); transform: translateY(-250%); }
-.skip:focus { transform: none; }
-.sheet { width: min(100% - 2.5rem, 57rem); margin: 2.2rem auto; padding: clamp(1.45rem, 5vw, 3.9rem); border: 1px solid var(--rule); background: var(--paper); }
-.masthead { padding-bottom: 1.25rem; border-bottom: 1px solid var(--ink); }
-h1, h2, h3, h4, p { margin: 0; }
-h1 { font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: .96; letter-spacing: -.04em; }
-.field { font-size: 1.23rem; margin-top: .6rem; }
-.affiliation, .meta, .when, .footer { color: var(--muted); }
-.affiliation { margin-top: .15rem; }
-.contacts, nav { display: flex; flex-wrap: wrap; column-gap: 1.15rem; row-gap: .25rem; }
-.contacts { margin-top: .65rem; }
-nav { border-bottom: 1px solid var(--rule); padding-block: .55rem; font-size: .97rem; }
-nav a { text-decoration: none; }
-nav a:hover { text-decoration: underline; }
-section { margin-top: 1.75rem; scroll-margin-top: 1rem; }
-h2 { border-bottom: 1px solid var(--rule); padding-bottom: .22rem; margin-bottom: .85rem; font-size: 1.55rem; line-height: 1.18; }
-.entry + .entry { margin-top: .98rem; }
-.entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: .15rem 1.2rem; }
-.entry-head h3, .entry-head h4 { min-width: 0; }
-h3, h4 { font-size: 1.15rem; line-height: 1.27; }
-.meta { font-style: italic; }
-.when { flex-shrink: 0; font-size: 1rem; }
-ul { margin: .22rem 0 0; padding-left: 1.3rem; }
-li + li { margin-top: .15rem; }
-.entry > p { margin-top: .17rem; }
-.sources { display: flex; flex-wrap: wrap; gap: .1rem .85rem; font-size: .98rem; }
-.group + .group { margin-top: 1.15rem; }
-.group > h3 { color: var(--muted); font-size: 1rem; margin-bottom: .55rem; }
-.group .entry + .entry { margin-top: .68rem; }
-.education .entry > p { margin: 0; }
-.skills { margin: .55rem 0 0; }
-.skills div { display: flex; flex-wrap: wrap; gap: 0 .65rem; }
-dt { font-weight: bold; }
-dd { margin: 0; }
-.footer { margin-top: 1.6rem; padding-top: .6rem; border-top: 1px solid var(--rule); font-size: .95rem; }
-@media (max-width: 38rem) {
-  .sheet { margin: 0; border: 0; width: 100%; }
-  .entry-head { display: block; }
-  .when { display: block; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.62 "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .24em; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+p, h1, h2, h3, figure { margin-top: 0; }
+h1, h2, h3 { text-wrap: balance; }
+.wrap { width: min(100% - 3rem, 73rem); margin-inline: auto; }
+.skip { position: fixed; top: .7rem; left: .7rem; background: var(--cyan); color: var(--bg); padding: .6rem 1rem; transform: translateY(-170%); z-index: 10; }
+.skip:focus { transform: translateY(0); }
+header { position: relative; z-index: 2; border-bottom: 1px solid #29354d99; background: #0a0d16; }
+.bar, nav, .brand, .actions { display: flex; align-items: center; }
+.bar { min-height: 4.7rem; justify-content: space-between; gap: 1rem; }
+.brand { text-decoration: none; gap: .7rem; font-weight: 700; }
+.brand-mark { display: grid; place-items: center; width: 2.35rem; aspect-ratio: 1; border: 1px solid #47776f; border-radius: .55rem; color: var(--cyan); font: 750 .8rem var(--mono); background: #122322; }
+nav { gap: clamp(.85rem, 3vw, 2.2rem); }
+nav a { text-decoration: none; font-weight: 600; font-size: .93rem; color: var(--muted); }
+nav a:hover { color: var(--cyan); }
+.hero { overflow: clip; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 75% 44%, #231b4770, transparent 48%), radial-gradient(ellipse at 12% 90%, #112c363f, transparent 44%); }
+.hero-layout { display: grid; grid-template-columns: 1.04fr 1fr; gap: clamp(1.25rem, 5vw, 4.6rem); align-items: center; min-height: 37rem; padding-block: 3.4rem; }
+.kicker { color: var(--cyan); font: 650 .84rem/1.5 var(--mono); letter-spacing: .075em; text-transform: uppercase; margin-bottom: .95rem; }
+.hero h1 { margin-bottom: 1.15rem; font-size: clamp(3.4rem, 7.5vw, 7rem); line-height: .9; letter-spacing: -.088em; }
+.hero h1 span { display: block; margin-top: .08em; color: #c5b6ff; background: linear-gradient(100deg, #8fffe5, #aab8ff 54%, #ccb7ff); background-clip: text; -webkit-text-fill-color: transparent; }
+.intro { font-size: clamp(1.04rem, 2vw, 1.2rem); max-width: 43ch; color: var(--muted); margin-bottom: 0; }
+.actions { flex-wrap: wrap; gap: .7rem; margin-top: 1.65rem; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 2.85rem; border: 1px solid var(--line); border-radius: .6rem; padding: .48rem .95rem; text-decoration: none; font-weight: 700; background: #101522; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.button:hover { border-color: var(--cyan); color: var(--cyan); }
+.button.primary { background: var(--cyan); border-color: var(--cyan); color: #0a1d22; }
+.button.primary:hover { background: #c2ffef; }
+.hero-art { position: relative; isolation: isolate; min-width: 0; margin: 0; }
+.die-field { position: relative; isolation: isolate; height: clamp(18rem, 36vw, 29rem); border-radius: 1.3rem; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 55% 45%, #2c255d88, transparent 65%); }
+.die-field::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#7c8bd725 1px, transparent 1px), linear-gradient(90deg, #7c8bd725 1px, transparent 1px); background-size: 25px 25px; mask-image: radial-gradient(ellipse at center, black 16%, transparent 72%); z-index: -1; }
+.bench-die { width: min(90%, 26rem); aspect-ratio: 1.02; position: relative; display: grid; place-items: center; transform: perspective(700px) rotateX(21deg) rotateZ(-30deg); }
+.trace { position: absolute; z-index: -1; color: #7e75d7; background: currentColor; height: 1px; opacity: .8; }
+.trace::after { content: ""; position: absolute; left: 0; top: -2px; width: 5px; aspect-ratio: 1; background: #90ffe7; border-radius: 50%; box-shadow: 0 0 9px 2px #63fadc; animation: signal 3s linear infinite; animation-delay: var(--delay, 0s); }
+.trace:nth-child(1) { top: 32%; left: 0; width: 38%; --delay: -.8s; }
+.trace:nth-child(2) { top: 42%; left: 5%; width: 27%; --delay: -1.55s; }
+.trace:nth-child(3) { top: 54%; left: 0; width: 40%; --delay: -.45s; }
+.trace:nth-child(4) { top: 65%; left: 7%; width: 27%; --delay: -2.3s; }
+.trace:nth-child(5) { top: 34%; right: 1%; width: 36%; --delay: -.3s; }
+.trace:nth-child(6) { top: 46%; right: 6%; width: 27%; --delay: -2s; }
+.trace:nth-child(7) { top: 60%; right: 0; width: 38%; --delay: -1.6s; }
+.trace:nth-child(8) { top: 69%; right: 7%; width: 29%; --delay: -2.7s; }
+.trace:nth-child(n+5)::after { animation-direction: reverse; background: #c6b9ff; box-shadow: 0 0 9px 2px #a694ff; }
+@keyframes signal { from { left: 0; opacity: .35; } 30% { opacity: 1; } to { left: calc(100% - 5px); opacity: .45; } }
+.chip { position: relative; width: 51%; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid #9e8bf4; border-radius: 13%; background: linear-gradient(145deg, #332967, #13182d 64%, #24204b); box-shadow: 0 0 50px #8759f467, 0 13px 0 #101225, 0 15px 0 #5a488f, inset 0 0 24px #ad92ff26; }
+.chip::before, .chip::after { content: ""; position: absolute; pointer-events: none; border: 1px solid #8174c170; border-radius: 10%; inset: 9%; }
+.chip::after { inset: 16%; border-color: #78f4d34a; background: repeating-linear-gradient(0deg, #8b7edf17 0 1px, transparent 1px 7px), repeating-linear-gradient(90deg, #8b7edf17 0 1px, transparent 1px 7px); }
+.chip-mark { transform: rotateZ(30deg); color: #e0daff; font: 800 clamp(2.6rem, 6vw, 5.1rem)/1 var(--mono); letter-spacing: -.14em; padding-right: .13em; text-shadow: 0 0 24px #b7a5ff8c; z-index: 1; }
+.hero-art figcaption { display: flex; justify-content: center; gap: .8rem; flex-wrap: wrap; text-align: center; color: var(--subtle); font: 600 .82rem/1.5 var(--mono); }
+.hero-art figcaption span + span::before { content: "·"; color: var(--cyan); margin-right: .8rem; }
+.section { padding-block: clamp(3.75rem, 8vw, 7rem); }
+.section h2, .footer h2 { font-size: clamp(2.55rem, 6vw, 4.9rem); line-height: .98; letter-spacing: -.075em; margin-bottom: 1rem; }
+.section-lede { color: var(--muted); margin-bottom: clamp(1.5rem, 4vw, 2.7rem); max-width: 58ch; }
+.feature { --card-accent: var(--cyan); display: grid; grid-template-columns: 1fr 1.04fr; gap: clamp(1.4rem, 4.5vw, 4rem); align-items: center; border: 1px solid var(--line); border-radius: 1.15rem; background: radial-gradient(ellipse at 95% 100%, #12333678, transparent 58%), #101521; padding: clamp(1.3rem, 4vw, 2.65rem); }
+.feature + .feature { margin-top: 1rem; }
+.feature.ethernet { --card-accent: var(--violet); background: radial-gradient(ellipse at 95% 90%, #3124528c, transparent 61%), #101521; }
+.feature .kicker { color: var(--card-accent); }
+.feature h3 { font-size: clamp(1.85rem, 3.7vw, 3.65rem); line-height: 1; letter-spacing: -.06em; margin-bottom: .85rem; }
+.feature p:not(.kicker), .mini p { color: var(--muted); }
+.feature p strong { color: var(--ink); }
+.source { color: var(--card-accent, var(--cyan)); font-weight: 700; }
+.feature-links { display: flex; gap: .4rem 1.1rem; flex-wrap: wrap; }
+.tags { display: flex; flex-wrap: wrap; list-style: none; gap: .34rem; padding: 0; margin: 0 0 1.2rem; }
+.tags li { font: .78rem/1.4 var(--mono); color: var(--muted); padding: .27rem .45rem; border: 1px solid var(--line); border-radius: .34rem; background: #0a0e18aa; }
+.instrument { margin: 0; border: 1px solid #354361; background: #0a101c; border-radius: .8rem; padding: 1rem; min-width: 0; }
+.instrument figcaption { color: var(--ink); font: 650 .84rem/1.55 var(--mono); padding-bottom: .65rem; border-bottom: 1px solid #29354d; }
+.mux { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(.45rem, 1.6vw, .85rem); align-items: center; padding-block: 1.15rem; font: 650 .78rem/1.4 var(--mono); text-align: center; }
+.inputs { display: grid; gap: .35rem; }
+.node { padding: .52rem .25rem; border: 1px solid #344058; border-radius: .33rem; color: var(--muted); background: #121a2b; }
+.node.is-active { color: var(--cyan); border-color: #5caaa0; background: #123131; box-shadow: inset 0 0 15px #56ffda13; }
+.mux-center { color: var(--cyan); }
+.switches { display: flex; gap: .4rem; flex-wrap: wrap; }
+.switches button { cursor: pointer; min-height: 2.35rem; padding: .28rem .6rem; color: var(--muted); background: #121a2b; border: 1px solid #3a4864; border-radius: .35rem; font: 650 .81rem var(--mono); }
+.switches button:hover { border-color: var(--card-accent); }
+.switches button[aria-pressed="true"] { color: var(--card-accent); border-color: var(--card-accent); background: #202b3f; }
+.instrument .readout { min-height: 3.1em; font: .79rem/1.55 var(--mono); margin: .65rem 0 0; color: var(--muted); }
+.bitrow { display: grid; grid-template-columns: 4.15rem 1fr; gap: .35rem; margin-block: 1.2rem; font: 650 .8rem/1.35 var(--mono); }
+.bits, .payload { display: grid; min-height: 3.25rem; align-content: center; text-align: center; padding: .3rem; border-radius: .35rem; }
+.bits { background: #34265c; border: 1px solid #8065c8; color: #f2eaff; }
+.bits strong { font-size: 1.15rem; }
+.payload { color: #d9e2f9; border: 1px solid #3e4b68; background: repeating-linear-gradient(90deg, #151e34 0, #151e34 calc(12.5% - 1px), #37445f calc(12.5% - 1px), #37445f 12.5%); }
+.secondary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.mini { border: 1px solid var(--line); border-radius: .8rem; padding: clamp(1.15rem, 3vw, 1.7rem); background: #101521; transition: border-color .2s ease, transform .2s ease; }
+.mini:hover { border-color: #6b6d9c; transform: translateY(-3px); }
+.mini h3 { font-size: clamp(1.35rem, 3vw, 1.85rem); letter-spacing: -.035em; margin-bottom: .45rem; line-height: 1.2; }
+.about { border-top: 1px solid var(--line); background: #0c101b; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 5rem; }
+.about p:not(.kicker) { color: var(--muted); max-width: 48ch; margin-bottom: .7rem; }
+.about .related { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+.about dl { margin: 0; }
+.about dl div { display: grid; grid-template-columns: minmax(6rem, .7fr) 1fr; gap: .8rem; border-bottom: 1px solid var(--line); padding: .65rem 0; }
+dt { font-weight: 750; }
+dd { margin: 0; color: var(--muted); }
+.footer { padding-block: clamp(3rem, 7vw, 5.5rem) 2rem; border-top: 1px solid var(--line); background: radial-gradient(ellipse at 32% 135%, #28224b, transparent 65%); }
+.footer p { color: var(--muted); margin-bottom: 0; }
+.footer-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .7rem; margin-top: 2.1rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--subtle); font-size: .9rem; }
+@media (max-width: 54rem) {
+  .hero-layout { min-height: auto; padding-block: 3.5rem; gap: .6rem; }
+  .feature { gap: 1.35rem; }
+}
+@media (max-width: 43rem) {
+  .wrap { width: min(100% - 2rem, 73rem); }
+  .hero-layout, .feature, .about-grid { grid-template-columns: 1fr; }
+  .hero-layout { padding-block: 3rem 2rem; }
+  .hero-art { max-width: 29rem; width: 100%; justify-self: center; }
+  .die-field { height: min(67vw, 23rem); }
+  .bench-die { width: min(78%, 20rem); }
+  .hero h1 { font-size: clamp(3.35rem, 12vw, 5.6rem); }
+}
+@media (max-width: 31rem) {
+  .brand-name { display: none; }
+  .secondary-grid { grid-template-columns: 1fr; }
+  .hero-art figcaption { gap: .35rem; }
+  .hero-art figcaption span + span::before { margin-right: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* The project demos stay compact while the page uses a résumé's reading order. */
+body { font-family: "Times New Roman", Times, "Liberation Serif", serif; font-size: 1.125rem; }
+.bar { min-height: 4.35rem; }
+.brand { font-size: 1.12rem; }
+nav a { font-size: 1rem; }
+.hero-layout { min-height: 29rem; padding-block: 2.15rem; }
+.hero h1 { font-size: clamp(3.75rem, 8vw, 6.15rem); line-height: .91; letter-spacing: -.055em; }
+.hero h1 span { display: inline; margin: 0; }
+.die-field { height: clamp(14rem, 29vw, 23.25rem); }
+.bench-die { width: min(82%, 22rem); }
+.intro { max-width: 48ch; font-size: 1.15rem; }
+.section { padding-block: clamp(2.75rem, 6vw, 4.8rem); }
+.section h2, .footer h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); letter-spacing: -.048em; }
+.feature h3 { font-size: clamp(1.95rem, 3.45vw, 3.25rem); letter-spacing: -.04em; }
+.feature h3, .mini h3 { font-weight: 700; }
+.experience { border-bottom: 1px solid var(--line); background: #0c1019; }
+.career-list { margin-top: 1.4rem; border-top: 1px solid var(--line); }
+.career-entry { padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+.career-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .15rem 1rem; }
+.career-head h3 { margin: 0; font-size: 1.38rem; line-height: 1.28; }
+.career-org { font-weight: 400; color: var(--muted); }
+.career-date { font: .84rem/1.5 var(--mono); color: var(--subtle); }
+.career-entry ul { margin: .35rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+.career-entry > p { margin: .35rem 0 0; color: var(--muted); }
+.secondary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.other { border-top: 1px solid var(--line); }
+.other-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; margin-top: 1.65rem; }
+.other-group { border-top: 1px solid var(--line); padding-top: .85rem; }
+.other-group > h3 { color: var(--subtle); font: 650 .83rem/1.45 var(--mono); margin-bottom: .85rem; }
+.other-entry h4 { margin: 0 0 .2rem; font-size: 1.2rem; line-height: 1.3; }
+.other-entry h4 a { color: var(--cyan); }
+.other-entry p { color: var(--muted); margin-bottom: .85rem; }
+.about-grid h2 { margin-bottom: .75rem; }
+.about-grid h3 { margin-bottom: .3rem; }
+@media (max-width: 54rem) {
+  .other-groups, .secondary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 43rem) {
+  .hero-layout { min-height: 0; padding-block: 2.6rem 1.75rem; }
+  .die-field { height: min(53vw, 16rem); }
+  .bench-die { width: min(61%, 14rem); }
+  .hero h1 { font-size: clamp(3.1rem, 11vw, 5.2rem); }
+}
+@media (max-width: 35rem) {
+  .other-groups, .secondary-grid { grid-template-columns: 1fr; gap: .8rem; }
+  nav { gap: .75rem; }
+  nav a { font-size: .95rem; }
+  .brand-name { display: none; }
 }
 @media print {
-  :root { color-scheme: light; --page: white; --paper: white; --ink: black; --muted: #333; --rule: #999; --link: #183357; }
-  @page { margin: .55in; }
-  body { font-size: 10.5pt; line-height: 1.32; }
-  .sheet { width: 100%; padding: 0; border: 0; margin: 0; }
-  .masthead { padding-bottom: .55rem; }
-  .contacts { margin-top: .25rem; }
-  nav, .skip, .footer { display: none; }
-  h1 { font-size: 30pt; }
-  h2, h3 { break-after: avoid; }
-  .entry { break-inside: avoid; }
-  section { margin-top: 1rem; }
+  :root { color-scheme: light; --bg: #fff; --ink: #111; --muted: #333; --subtle: #444; --line: #aaa; --cyan: #183857; --violet: #183857; }
+  body, .hero, .experience, .feature, .feature.ethernet, .mini, .about, .footer { background: #fff; }
+  .hero-art, .instrument, .actions, nav, .skip, .footer-bottom { display: none; }
+  .hero-layout, .feature, .about-grid { display: block; min-height: auto; }
+  .hero h1 span { -webkit-text-fill-color: currentColor; color: var(--ink); background: none; }
+  .section, .hero-layout { padding-block: .65rem; }
+  .feature, .mini, .career-entry { break-inside: avoid; }
+  .tag, .tags li { background: transparent; }
 }
 </style>
 </head>
 <body id="top">
-<a class="skip" href="#experience">Skip to experience</a>
-<div class="sheet">
-  <header class="masthead">
-    <h1>Vedant Neema</h1>
-    <p class="field">Digital ASIC Design &amp; Verification</p>
-    <p class="affiliation">Nanotechnology Engineering · University of Waterloo</p>
-    <div class="contacts">
-      <a href="mailto:vneema@uwaterloo.ca">vneema@uwaterloo.ca</a>
-      <a href="https://www.linkedin.com/in/vedant-neema">LinkedIn</a>
-      <a href="https://github.com/vneema7">GitHub</a>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Vedant Neema, home"><span class="brand-mark" aria-hidden="true">VN</span><span class="brand-name">Vedant Neema</span></a>
+    <nav aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">ASIC projects</a><a href="#other-projects">Other projects</a><a href="#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="wrap hero-layout">
+      <div>
+        <p class="kicker">Digital ASIC Design &amp; Verification</p>
+        <h1 id="name">Vedant <span>Neema</span></h1>
+        <p class="intro">Nanotechnology Engineering student at the University of Waterloo, focused on digital ASIC design, RTL, and verification.</p>
+        <div class="actions"><a class="button primary" href="#experience">View experience</a><a class="button" href="https://github.com/vneema7">GitHub profile</a></div>
+      </div>
+      <figure class="hero-art">
+        <div class="die-field" aria-hidden="true">
+          <div class="bench-die">
+            <i class="trace"></i><i class="trace"></i><i class="trace"></i><i class="trace"></i>
+            <i class="trace"></i><i class="trace"></i><i class="trace"></i><i class="trace"></i>
+            <div class="chip"><span class="chip-mark">VN</span></div>
+          </div>
+        </div>
+        <figcaption><span>SystemVerilog</span><span>Digital architecture</span><span>cocotb</span></figcaption>
+      </figure>
     </div>
-  </header>
-  <nav aria-label="Portfolio sections">
-    <a href="#experience">Experience</a>
-    <a href="#asic-projects">ASIC projects</a>
-    <a href="#other-projects">Other projects</a>
-    <a href="#education">Education &amp; skills</a>
-  </nav>
-  <main>
-    <section id="experience" aria-labelledby="experience-title">
+  </section>
+
+  <section class="section experience" id="experience" aria-labelledby="experience-title">
+    <div class="wrap">
       <h2 id="experience-title">Experience</h2>
-      <article class="entry">
-        <div class="entry-head">
-          <h3>PCS Subteam Member <span class="meta">· UW ASIC</span></h3>
-          <span class="when">Mar–Sep 2026</span>
+      <div class="career-list">
+        <article class="career-entry">
+          <div class="career-head">
+            <h3>PCS Subteam Member <span class="career-org">· UW ASIC</span></h3>
+            <span class="career-date">Mar–Sep 2026</span>
+          </div>
+          <ul>
+            <li>Developed SystemVerilog RTL for the 10G Ethernet 64b/66b PCS encoder, including sync headers and lane-dependent control handling.</li>
+            <li>Wrote directed tests for data and control blocks, including lane-specific termination cases.</li>
+          </ul>
+        </article>
+        <article class="career-entry">
+          <div class="career-head">
+            <h3>Design Engineering Intern <span class="career-org">· Kinectrics</span></h3>
+            <span class="career-date">May–Sep 2026</span>
+          </div>
+          <p>Supported design verification and engineering documentation.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="asic-projects">
+    <div class="wrap">
+      <h2 id="asic-projects">ASIC &amp; RTL projects</h2>
+
+      <article class="feature" id="tinytracer">
+        <div>
+          <p class="kicker">UW ASIC / TinyTracer</p>
+          <h3>SRAM controller for a ray-tracing chip</h3>
+          <p>I implemented the SystemVerilog controller that multiplexes scene writes from the I/O unit and scene reads from the ray-tracing unit into a shared <strong>512 × 16-bit SRAM</strong>.</p>
+          <p>The controller registers each accepted request, uses ready/valid handshakes, and holds the read response valid until the RTU can accept it.</p>
+          <ul class="tags" aria-label="Technologies"><li>SystemVerilog</li><li>SRAM</li><li>Ready/valid</li><li>Tiny Tapeout</li></ul>
+          <div class="feature-links"><a class="source" href="https://github.com/UW-ASIC/TinyTracer/commit/18366423f4cdeda8cd5cff3b48021326e2a78ab2">My RTL commit</a><a class="source" href="https://github.com/UW-ASIC/TinyTracer/blob/main/docs/modules/sram/sram_control.md">Design notes</a><a class="source" href="https://github.com/UW-ASIC/TinyTracer/tree/main/test/sram_control">Testbench</a></div>
         </div>
-        <ul>
-          <li>Developed SystemVerilog RTL for the 10G Ethernet 64b/66b PCS encoder, including sync headers and lane-dependent control handling.</li>
-          <li>Wrote directed tests for data and control blocks, including lane-specific termination cases.</li>
-        </ul>
+        <figure class="instrument" data-demo="mux">
+          <figcaption>SRAM request mux · combinational demo</figcaption>
+          <div class="mux" aria-hidden="true">
+            <div class="inputs"><div class="node is-active" data-node="write">I/O write</div><div class="node" data-node="read">RTU read</div></div>
+            <span class="mux-center">→ MUX →</span>
+            <span class="node is-active" data-node="sram">Scene SRAM</span>
+          </div>
+          <div class="switches" role="group" aria-label="Valid request inputs" hidden>
+            <button type="button" data-mode="write" aria-pressed="true">I/O only</button>
+            <button type="button" data-mode="read" aria-pressed="false">RTU only</button>
+            <button type="button" data-mode="both" aria-pressed="false">Both</button>
+            <button type="button" data-mode="idle" aria-pressed="false">Neither</button>
+          </div>
+          <p class="readout" aria-live="polite">I/O write selected. sel = 0, req_valid = 1.</p>
+        </figure>
       </article>
-      <article class="entry">
-        <div class="entry-head">
-          <h3>Design Engineering Intern <span class="meta">· Kinectrics</span></h3>
-          <span class="when">May–Sep 2026</span>
+
+      <article class="feature ethernet" id="ethernet">
+        <div>
+          <p class="kicker">UW ASIC / 10 Gigabit Ethernet</p>
+          <h3>64b/66b PCS encoder &amp; decoder</h3>
+          <p>I worked on the SystemVerilog block encoder and decoder for the Ethernet Physical Coding Sublayer. The encoder distinguishes data and control blocks and handles Ethernet START on lanes 0 and 4.</p>
+          <p>I checked encode/decode round trips with cocotb, including packet-boundary cases where the block format changes.</p>
+          <ul class="tags" aria-label="Technologies"><li>SystemVerilog</li><li>64b/66b</li><li>Clause 49</li><li>cocotb</li></ul>
         </div>
-        <p>Supported design verification and engineering documentation.</p>
+        <figure class="instrument" data-demo="pcs">
+          <figcaption>66-bit block · format demo</figcaption>
+          <div class="bitrow" aria-hidden="true"><div class="bits"><strong data-header>01</strong><span>sync</span></div><div class="payload" data-payload>64-bit data payload</div></div>
+          <div class="switches" role="group" aria-label="Ethernet block type" hidden>
+            <button type="button" data-mode="data" aria-pressed="true">Data</button>
+            <button type="button" data-mode="start0" aria-pressed="false">START lane 0</button>
+            <button type="button" data-mode="start4" aria-pressed="false">START lane 4</button>
+          </div>
+          <p class="readout" aria-live="polite">Data block. Sync header 01 and 64 data bits.</p>
+        </figure>
       </article>
-    </section>
 
-    <section id="asic-projects" aria-labelledby="asic-title">
-      <h2 id="asic-title">ASIC &amp; RTL Projects</h2>
-      <article class="entry" id="tinytracer">
-        <div class="entry-head"><h3>TinyTracer SRAM Controller</h3><span class="when">UW ASIC · SystemVerilog</span></div>
-        <p>Implemented the request mux for a ray-tracing chip’s 512 × 16-bit scene SRAM. It selects I/O writes or ray-tracing unit reads and uses ready/valid handshakes on the request and read-response paths.</p>
-        <p class="sources"><a href="https://github.com/UW-ASIC/TinyTracer/commit/18366423f4cdeda8cd5cff3b48021326e2a78ab2" aria-label="TinyTracer SRAM controller RTL commit">RTL commit</a><a href="https://github.com/UW-ASIC/TinyTracer/blob/main/docs/modules/sram/sram_control.md">Design notes</a><a href="https://github.com/UW-ASIC/TinyTracer/tree/main/test/sram_control">Testbench</a></p>
-      </article>
-      <article class="entry" id="ethernet">
-        <div class="entry-head"><h3>10G Ethernet 64b/66b PCS Encoder</h3><span class="when">UW ASIC · SystemVerilog</span></div>
-        <p>Converted 64-bit XGMII data and per-byte control indicators into 66-bit PCS blocks. Implemented Start, Terminate, Idle, and Error encoding, including START on lanes 0 and 4.</p>
-      </article>
-      <article class="entry" id="systolic-array">
-        <div class="entry-head"><h3>Systolic Array Matrix-Multiply Accelerator</h3><span class="when">SystemVerilog · cocotb</span></div>
-        <p>Collaborated on an 8 × 8 systolic array using signed INT8 multiply-accumulate elements and 32-bit accumulators. Worked through RTL data flow and the testbench checks for numerical results, reset, and latency.</p>
-      </article>
-      <article class="entry" id="spi-pwm">
-        <div class="entry-head"><h3>SPI-Controlled PWM Peripheral</h3><span class="when">Tiny Tapeout · Verilog</span></div>
-        <p>Used 16-bit SPI writes to configure output enables and an 8-bit duty-cycle register. Synchronized SPI inputs to the system clock and supported up to 16 outputs.</p>
-        <p class="sources"><a href="https://github.com/vneema7/onboarding-start/tree/main/src">SPI and PWM RTL</a></p>
-      </article>
-      <article class="entry" id="fifo">
-        <div class="entry-head"><h3>Synchronous FIFO</h3><span class="when">SystemVerilog</span></div>
-        <p>Designed a four-entry, 8-bit FIFO with circular pointers and occupancy-based flags. Simulated reset and sequential writes and reads, and published the synthesis schematic.</p>
-        <p class="sources"><a href="https://github.com/vneema7/fifo-rtl-to-gds">FIFO repository</a></p>
-      </article>
-    </section>
-
-    <section id="other-projects" aria-labelledby="other-title">
-      <h2 id="other-title">Other Projects</h2>
-      <div class="group">
-        <h3>Embedded Systems &amp; PCB Design</h3>
-        <article class="entry" id="macropad">
-          <h4><a href="https://github.com/vneema7/3x3-macropad">3×3 Programmable Macropad</a></h4>
-          <p>Designed and assembled a nine-key KiCad PCB. Configured QMK on the RP2040 and verified continuity, USB communication, and key detection.</p>
+      <div class="secondary-grid">
+        <article class="mini" id="systolic-array">
+          <p class="kicker">SystemVerilog / cocotb</p>
+          <h3>Systolic array accelerator</h3>
+          <p>Collaborated on an 8 × 8 matrix-multiply array with signed INT8 multiply-accumulate elements and 32-bit accumulators. Explored clocked data flow and testbench checks for results, reset, and latency.</p>
         </article>
-        <article class="entry" id="regulator">
-          <h4><a href="https://github.com/vneema7/altium-3v3-ldo-regulator">3.3 V LDO Regulator Board</a></h4>
-          <p>Created the schematic and two-layer PCB for a fixed 3.3 V regulator in Altium Designer, including custom symbols and footprints.</p>
+        <article class="mini" id="spi-pwm">
+          <p class="kicker">Tiny Tapeout / Peripheral RTL</p>
+          <h3>SPI-controlled PWM</h3>
+          <p>A 16-bit SPI write frame configures output enables and an 8-bit duty-cycle register. The design synchronizes SPI inputs into the system clock domain and supports up to 16 outputs.</p>
+          <a class="source" href="https://github.com/vneema7/onboarding-start/tree/main/src">View SPI and PWM RTL</a>
+        </article>
+        <article class="mini" id="fifo">
+          <p class="kicker">Independent / Digital design</p>
+          <h3>Synchronous FIFO</h3>
+          <p>A four-entry, eight-bit FIFO with read and write pointers, occupancy-based flags, a simulation testbench, and a published synthesis schematic.</p>
+          <a class="source" href="https://github.com/vneema7/fifo-rtl-to-gds">View FIFO repository</a>
         </article>
       </div>
-      <div class="group">
-        <h3>Robotics &amp; Computer Vision</h3>
-        <article class="entry" id="aura">
-          <h4><a href="https://github.com/vneema7/A.U.R.A.-Farm">A.U.R.A. Farm</a></h4>
-          <p>Built a farming robot prototype that maps camera detections to table coordinates and uses inverse kinematics to control an ESP32-driven arm.</p>
-        </article>
-      </div>
-      <div class="group">
-        <h3>Software &amp; Data Tools</h3>
-        <article class="entry" id="electron">
-          <h4><a href="https://github.com/vneema7/Electron">Local File Sharing App</a></h4>
-          <p>Electron desktop app for device discovery and user-initiated file transfers across Windows, macOS, and Linux on a local network.</p>
-        </article>
-        <article class="entry" id="histogram">
-          <h4><a href="https://github.com/vneema7/Histogram-Distribution-Fitter">Histogram &amp; Distribution Fitter</a></h4>
-          <p>Streamlit tool that accepts manual or CSV data and overlays fitted SciPy probability distributions on a histogram.</p>
-        </article>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="education" id="education" aria-labelledby="education-title">
-      <h2 id="education-title">Education &amp; Technical Skills</h2>
-      <article class="entry">
-        <div class="entry-head"><h3>University of Waterloo</h3><span class="when">2025–2030 (expected)</span></div>
-        <p>Bachelor of Applied Science in Nanotechnology Engineering</p>
-      </article>
-      <dl class="skills">
-        <div><dt>RTL &amp; verification</dt><dd>SystemVerilog, Verilog, cocotb, Icarus Verilog, GTKWave, Yosys</dd></div>
-        <div><dt>Programming &amp; hardware</dt><dd>Python, MATLAB, KiCad, Altium Designer, QMK</dd></div>
+  <section class="section other" id="other-projects" aria-labelledby="other-title">
+    <div class="wrap">
+      <h2 id="other-title">Other projects</h2>
+      <div class="other-groups">
+        <div class="other-group">
+          <h3>Embedded Systems &amp; PCB Design</h3>
+          <article class="other-entry" id="macropad">
+            <h4><a href="https://github.com/vneema7/3x3-macropad">3×3 Programmable Macropad</a></h4>
+            <p>Designed and assembled a nine-key KiCad PCB. Configured QMK on the RP2040 and verified continuity, USB communication, and key detection.</p>
+          </article>
+          <article class="other-entry" id="regulator">
+            <h4><a href="https://github.com/vneema7/altium-3v3-ldo-regulator">3.3 V LDO Regulator Board</a></h4>
+            <p>Created the schematic and two-layer PCB for a fixed 3.3 V regulator in Altium Designer, including custom symbols and footprints.</p>
+          </article>
+        </div>
+        <div class="other-group">
+          <h3>Robotics &amp; Computer Vision</h3>
+          <article class="other-entry" id="aura">
+            <h4><a href="https://github.com/vneema7/A.U.R.A.-Farm">A.U.R.A. Farm</a></h4>
+            <p>Built a farming robot prototype that maps camera detections to table coordinates and uses inverse kinematics to control an ESP32-driven arm.</p>
+          </article>
+        </div>
+        <div class="other-group">
+          <h3>Software &amp; Data Tools</h3>
+          <article class="other-entry" id="electron">
+            <h4><a href="https://github.com/vneema7/Electron">Local File Sharing App</a></h4>
+            <p>Electron desktop app for device discovery and user-initiated file transfers across Windows, macOS, and Linux on a local network.</p>
+          </article>
+          <article class="other-entry" id="histogram">
+            <h4><a href="https://github.com/vneema7/Histogram-Distribution-Fitter">Histogram &amp; Distribution Fitter</a></h4>
+            <p>Streamlit tool that accepts manual or CSV data and overlays fitted SciPy probability distributions on a histogram.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about" aria-labelledby="education">
+    <div class="wrap about-grid">
+      <div>
+        <h2 id="education">Education &amp; skills</h2>
+        <h3>University of Waterloo</h3>
+        <p>BASc, Nanotechnology Engineering · 2025–2030 (expected)</p>
+      </div>
+      <dl aria-label="Technical skills">
+        <div><dt>RTL</dt><dd>SystemVerilog, Verilog</dd></div>
+        <div><dt>Verification</dt><dd>cocotb, Python, GTKWave, Icarus Verilog</dd></div>
+        <div><dt>Hardware</dt><dd>Yosys, KiCad, Altium Designer, QMK</dd></div>
       </dl>
-    </section>
-  </main>
-  <footer class="footer"><a href="#top">Back to top</a></footer>
-</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p>I’m interested in ASIC design and verification internships.</p>
+    <div class="actions"><a class="button primary" href="mailto:vneema@uwaterloo.ca">Email me</a><a class="button" href="https://www.linkedin.com/in/vedant-neema">LinkedIn</a><a class="button" href="https://github.com/vneema7">GitHub</a></div>
+    <div class="footer-bottom"><span>Vedant Neema · Waterloo, Ontario</span><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+
+<script>
+const muxModes = {
+  write: { active: ["write", "sram"], text: "I/O write selected. sel = 0, req_valid = 1." },
+  read: { active: ["read", "sram"], text: "RTU read selected. sel = 1, req_valid = 1." },
+  both: { active: ["write", "read"], text: "Both inputs valid. The mux accepts neither. sel = 0, req_valid = 0." },
+  idle: { active: [], text: "No valid input. sel = 0, req_valid = 0." }
+};
+const pcsModes = {
+  data: { header: "01", payload: "64-bit data payload", text: "Data block. Sync header 01 and 64 data bits." },
+  start0: { header: "10", payload: "Type 0x78 + block fields", text: "Control block. Sync header 10, block type 0x78, START on lane 0." },
+  start4: { header: "10", payload: "Type 0x33 + block fields", text: "Control block. Example type 0x33, START on lane 4 after four control characters." }
+};
+
+const mux = document.querySelector('[data-demo="mux"]');
+const muxNodes = mux.querySelectorAll("[data-node]");
+const pcs = document.querySelector('[data-demo="pcs"]');
+const headerBits = pcs.querySelector("[data-header]");
+const payload = pcs.querySelector("[data-payload]");
+
+function bindDemo(panel, modes, render) {
+  const controls = panel.querySelector(".switches");
+  const buttons = controls.querySelectorAll("button");
+  const readout = panel.querySelector(".readout");
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const mode = modes[button.dataset.mode];
+      for (const choice of buttons) {
+        choice.setAttribute("aria-pressed", String(choice === button));
+      }
+      render(mode);
+      readout.textContent = mode.text;
+    });
+  }
+  controls.hidden = false;
+}
+
+bindDemo(mux, muxModes, (mode) => {
+  for (const node of muxNodes) {
+    node.classList.toggle("is-active", mode.active.includes(node.dataset.node));
+  }
+});
+bindDemo(pcs, pcsModes, (mode) => {
+  headerBits.textContent = mode.header;
+  payload.textContent = mode.payload;
+});
+</script>
 </body>
 </html>
