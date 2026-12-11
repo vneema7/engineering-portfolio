@@ -1,6 +1,6 @@
 # Vedant Neema | Engineering portfolio
 
-A dark portfolio for digital ASIC design and verification, organized in résumé order. The site starts with experience, followed by ASIC projects with interactive hardware demos, additional projects grouped by discipline, and education. Everything runs from a single HTML file with no build dependencies.
+A minimalist portfolio with LinkedIn-style experience cards and a tabbed project gallery. ASIC & RTL opens by default. Project details include a visual, a short description, and public source links where available.
 
 ## Preview and edit
 
