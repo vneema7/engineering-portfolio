@@ -66,6 +66,27 @@ function pulse(ctx, path, fraction, color) {
 }
 
 const scenes = {
+  qubits(ctx, time) {
+    const shot = Math.floor(time / 1.6);
+    const pick = i => ((Math.sin((i + 1) * 12.9898 + shot * 78.233) * 43758.5453) % 1 + 1) % 1 > .5;
+    label(ctx, "16 QUBITS · QAOA ON IBM_FEZ", 320, 62, ink.dim, 13);
+    for (let i = 0; i < 16; i += 1) {
+      const x = 95 + i * 30;
+      const kept = pick(i);
+      const glow = .5 + .5 * Math.sin(time * 4 + i * .7);
+      ctx.strokeStyle = kept ? ink.yellow : ink.line;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(x, 130, 10, 0, Math.PI * 2);
+      ctx.stroke();
+      if (kept) dot(ctx, x, 130, ink.yellow, 4 + 2 * glow);
+      line(ctx, [[x, 142], [x, 176]], kept ? ink.purple : ink.line, kept ? 2 : 1);
+      ctx.fillStyle = kept ? "#6b3a2a" : "#2a2230";
+      ctx.fillRect(x - 11, 180, 22, 34);
+    }
+    label(ctx, "NEURON GROUPS KEPT", 320, 240, ink.purple, 14);
+    label(ctx, "56× FASTER THAN BRUTE FORCE", 320, 272, ink.white, 15);
+  },
   mux(ctx, time) {
     const write = [[158, 108], [196, 108], [232, 144], [258, 144]];
     const read = [[158, 212], [196, 212], [232, 176], [258, 176]];
