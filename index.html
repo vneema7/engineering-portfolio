@@ -84,6 +84,7 @@ h2 { font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(-
 .role:last-child { border-bottom: 1px solid var(--line); }
 .logo { position: relative; display: grid; place-items: center; width: 2.6rem; aspect-ratio: 1; border-radius: .6rem; overflow: hidden; background: #1c1922; border: 1px solid var(--line); color: var(--muted); font: 500 .72rem var(--mono); }
 .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.logo img.cover { object-fit: cover; background: #000; }
 .role h3 { font-size: 1rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.35; }
 .role-company { color: var(--muted); font-size: .92rem; }
 .role-description { color: var(--faint); font-size: .88rem; margin-top: .25rem; }
@@ -167,7 +168,7 @@ h2 { font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(-
         <span class="role-date">Winter 2027</span>
       </li>
       <li class="role">
-        <span class="logo" aria-hidden="true">S</span>
+        <span class="logo" aria-hidden="true">S<img class="cover" src="assets/logos/stealth-startup.jpg" alt=""></span>
         <div><h3>Member of Technical Staff</h3><p class="role-company">Stealth Startup</p></div>
         <span class="role-date">Oct 2026 – Present</span>
       </li>
@@ -180,11 +181,6 @@ h2 { font-family: var(--mono); font-size: .75rem; font-weight: 500; color: var(-
         <span class="logo" aria-hidden="true">K<img src="https://www.kinectrics.com/images/system/_1200x630_crop_center-center_82_none/og-image.jpg?mtime=1745866335" alt="" referrerpolicy="no-referrer" loading="lazy"></span>
         <div><h3>Design Engineering Intern</h3><p class="role-company">Kinectrics</p><p class="role-description">Design verification and engineering documentation.</p></div>
         <span class="role-date">May – Aug 2026</span>
-      </li>
-      <li class="role">
-        <span class="logo" aria-hidden="true">M<img src="https://www.markham.ca/sites/default/files/angular_component/angular_component_158476/MKMRequestServiceUI-aws-prod/assets/images/markham-logo-short.jpg" alt="" referrerpolicy="no-referrer" loading="lazy"></span>
-        <div><h3>Swim Instructor</h3><p class="role-company">City of Markham</p><p class="role-description">Swimming instruction and water safety.</p></div>
-        <span class="role-date">May 2023 – Mar 2024</span>
       </li>
     </ul>
   </section>
